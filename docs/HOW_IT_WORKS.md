@@ -56,7 +56,7 @@ function craftPromptGuidance(stepDescription, context) {
     return `
     Use this command pattern:
     gemini -m gemini-2.5-flash -p "@${suggestedFiles} ${stepDescription}"
-    
+
     Consider these aspects: [detailed guidance]
     Next steps: [workflow guidance]
     `;
@@ -94,7 +94,7 @@ gemini_plan_analysis goal="Audit authentication system for security vulnerabilit
 **When to Use**: For each planned step or when you need focused analysis
 
 ```bash
-# Example usage  
+# Example usage
 gemini_craft_prompt step_description="Analyze JWT token handling" context="Found 3 auth endpoints"
 # Returns: Optimized gemini command with file selection and prompt structure
 ```
@@ -131,7 +131,7 @@ Start: Complex Goal
 └─────────────────────┘
         ↓
 ┌─────────────────────┐
-│ gemini_craft_prompt  │ → Optimizes each step  
+│ gemini_craft_prompt  │ → Optimizes each step
 └─────────────────────┘
         ↓
    Execute Gemini
@@ -217,7 +217,7 @@ gemini_plan_analysis goal="Document microservices architecture for new team memb
 
 # 2. Analyze service boundaries
 gemini_craft_prompt step_description="Map service dependencies" context="Microservices documentation"
-# Execute: gemini --all_files -p "Map the service architecture..."
+# Execute: gemini --include-directories -p "Map the service architecture..."
 
 # 3. Investigate communication patterns
 gemini_iterate_analysis current_understanding="12 services identified" iteration_goal="Understand data flow patterns"
@@ -261,15 +261,15 @@ async function analyzeAuth(files) {
 function craftAuthAnalysisGuidance(context) {
     return `
     # Authentication Analysis Guidance
-    
+
     ## Recommended Command:
     gemini -m gemini-2.5-flash -p "@src/auth/ @middleware/auth* Analyze authentication implementation..."
-    
+
     ## Key Focus Areas:
     - Input validation and sanitization
     - Session management security
     - Password handling best practices
-    
+
     ## Next Steps:
     After reviewing results, consider using gemini_iterate_analysis if issues found.
     `;
