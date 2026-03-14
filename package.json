@@ -19,7 +19,7 @@
     "test": "echo 'Pure metaprompting system - no execution logic to test'"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.15.0"
+    "@modelcontextprotocol/sdk": "^1.27.1"
   },
   "engines": {
     "node": ">=18.0.0"

@@ -2,10 +2,10 @@
 
 /**
  * Gemini Collaboration Guide - Pure Metaprompting MCP Server
- * 
+ *
  * Core Principle: Don't build intelligence into the system.
  * Build prompts that elicit intelligence from the agent.
- * 
+ *
  * This server provides NO execution logic. It only returns metaprompts
  * that teach agents how to collaborate with the gemini CLI themselves.
  */
@@ -89,7 +89,7 @@ You execute the suggested commands yourself using your bash tools.`,
 
 This tool helps you implement iterative analysis patterns that adapt based on findings:
 - How to structure reasoning before taking action
-- How to observe and interpret results effectively  
+- How to observe and interpret results effectively
 - How to reflect on findings and adjust strategy dynamically
 - How to decide when to continue iterating vs. when to conclude
 - How to handle unexpected results and pivot approaches
@@ -103,7 +103,7 @@ Based on ReAct patterns used by Gemini CLI itself for complex problem-solving wo
               description: 'What you currently understand about the problem/codebase from previous analysis steps.'
             },
             iteration_goal: {
-              type: 'string', 
+              type: 'string',
               description: 'What specific aspect you want to investigate in this ReAct iteration.'
             },
             unexpected_findings: {
@@ -149,11 +149,11 @@ You execute the synthesis commands yourself using your bash tools.`,
  */
 server.setRequestHandler(CallToolRequestSchema, async (request) => {
   const { name, arguments: args } = request.params;
-  
+
   try {
     if (name === 'gemini_plan_analysis') {
       const { goal } = args;
-      
+
       return {
         content: [
           {
@@ -171,7 +171,7 @@ You're entering a structured thinking process that builds understanding through 
 - **Key Questions**: What specific aspects need understanding? What are the boundaries?
 - **Gemini Focus**: Use discovery prompts to understand system scope and purpose
 
-**Stage 2: Research & Information Gathering** 
+**Stage 2: Research & Information Gathering**
 - **Purpose**: Systematically collect relevant information
 - **Key Questions**: What files/components are most relevant? What context is needed?
 - **Gemini Focus**: Leverage 1M+ context window for comprehensive codebase understanding
@@ -243,7 +243,7 @@ Remember: You're not following a script - you're using strategic thinking to gui
 
     if (name === 'gemini_craft_prompt') {
       const { step_description, context } = args;
-      
+
       return {
         content: [
           {
@@ -279,7 +279,7 @@ ${context ? `
 - **Complete Subsystem Context**: Instead of single files, aggregate entire logical units:
   \`cat src/auth/**/* middleware/auth* config/auth* tests/auth* | gemini -p "..."\`
 - **Repository Preparation**: Use filtering strategies for massive codebases:
-  - Focus directories: \`src/ lib/ components/\` 
+  - Focus directories: \`src/ lib/ components/\`
   - Exclude noise: \`--ignore node_modules/ dist/ build/ .git/\`
   - Prioritize by relevance: Core files first, then supporting files
 - **GEMINI.md Context**: Create project context files for persistent understanding:
@@ -312,7 +312,7 @@ The \`@\` syntax is cleaner, more efficient, and native to Gemini CLI:
 # Single file analysis
 gemini -m gemini-2.5-flash -p "@src/auth/middleware.js ${step_description}"
 
-# Multiple specific files  
+# Multiple specific files
 gemini -m gemini-2.5-flash -p "@package.json @src/auth/index.js @middleware/auth.js ${step_description}"
 
 # Entire directory (leverage 1M+ token window)
@@ -322,7 +322,7 @@ gemini -m gemini-2.5-flash -p "@src/auth/ ${step_description} - analyze the comp
 gemini -m gemini-2.5-flash -p "@src/ @tests/ @middleware/ ${step_description}"
 
 # Whole project overview
-gemini --all_files -m gemini-2.5-flash -p "${step_description} - analyze the entire project"
+gemini --include-directories -m gemini-2.5-flash -p "${step_description} - analyze the entire project"
 
 # Current directory and subdirectories
 gemini -m gemini-2.5-flash -p "@./ ${step_description}"
@@ -358,7 +358,7 @@ find . -name "*.js" -path "./src/*" | head -20 | xargs cat | gemini -m gemini-2.
 **For Security Analysis (Gemini's Core Strength):**
 "Perform a comprehensive security analysis of this ${step_description}. Focus on:
 - Input validation and sanitization gaps
-- Authentication/authorization flaws  
+- Authentication/authorization flaws
 - Injection vulnerabilities (SQL, XSS, command)
 - Sensitive data exposure risks
 - Cryptographic implementation issues
@@ -428,7 +428,7 @@ The intelligence is in how you interpret and build on the results - not in follo
 
     if (name === 'gemini_iterate_analysis') {
       const { current_understanding, iteration_goal, unexpected_findings } = args;
-      
+
       return {
         content: [
           {
@@ -535,7 +535,7 @@ Remember: The goal isn't to exhaust all possibilities, but to build robust under
 
     if (name === 'gemini_synthesize_findings') {
       const { steps_summary, synthesis_goal } = args;
-      
+
       return {
         content: [
           {
@@ -681,10 +681,10 @@ Remember: The most valuable insights often come from connecting seemingly unrela
     }
 
     throw new Error(`Unknown tool: ${name}`);
-    
+
   } catch (error) {
     console.error(`Tool execution error for ${name}:`, error);
-    
+
     return {
       content: [
         {
